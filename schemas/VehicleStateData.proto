@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+// Proto for publishing filtered values of vehicle state required for the controller
+
+message VehicleStateData {
+    float filtered_yaw_rad = 1;    //filtered yaw in radians
+    float filtered_speed_mps = 2;  //filtered speed in radians
+    float filtered_x_m = 3;        //filtered x in meters
+    float filtered_y_m = 4;        //filtered y in meters
+}

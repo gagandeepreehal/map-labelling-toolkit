@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package autonome;
+
+import "google/protobuf/timestamp.proto";
+
+message ControlDebug {
+    message PID {
+        double kp = 1;
+        double ki = 2;
+        double kd = 3;
+        double setpoint = 4;
+        double feedback = 5;
+        double error = 6;
+        double proportional_term = 7;
+        double integral_term = 8;
+        double derivative_term = 9;
+        double control = 10;
+    }
+
+    message PurePursuit {
+        double wheel_base_m = 1;
+        double look_ahead_m = 2;
+        int64 target_index = 3;
+        double target_x_m = 4;
+        double target_y_m = 5;
+        double alpha_rad = 6;
+        double steering_rad = 7;
+        double steering_fb_rad = 8;
+        double steering_rate_rps = 9;
+    }
+
+    message Longitudinal {
+        double dt = 1;
+        double brake_percent = 2;
+        double throttle_percent = 3;
+        int64 error_direction = 4;
+        PID pid = 5;
+    }
+
+    message Lateral { PurePursuit pp = 1; }
+
+    google.protobuf.Timestamp timestamp = 1;
+    uint64 frame_id = 2;
+
+    Longitudinal longitudinal = 3;
+    Lateral lateral = 4;
+}

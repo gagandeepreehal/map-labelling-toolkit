@@ -1,0 +1,23 @@
+// schemas/proto/autonome/VehicleIO.proto
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+message VehicleData {
+    google.protobuf.Timestamp timestamp = 1;
+    float steering_angle = 2;
+    float vehicle_speed = 3;
+    int32 gear_fit = 4;
+    int32 gear_actual = 5;
+    int32 park_fit = 6;
+    int32 bat_led_data_acid = 7;
+    int32 bat_current = 8;
+    int32 bat_voltage = 9;
+    int32 bat_soc = 10;
+    int32 wheel_speed_fl = 11;
+    int32 wheel_speed_fr = 12;
+    int32 wheel_speed_rl = 13;
+    int32 wheel_speed_rr = 14;
+}

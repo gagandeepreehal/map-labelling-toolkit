@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package autonome;
+
+import "google/protobuf/timestamp.proto";
+
+message VehicleFeedback {
+    // The timestamp when the vehicle data was recorded
+    google.protobuf.Timestamp timestamp = 1;
+
+    // A unique identifier for the frame of the data
+    uint64 frame_id = 2;
+
+    enum ErrorCode {
+        ERRORCODE_UNKNOWN = 0;
+        ERRORCODE_NO_ERROR = 1;
+        ERRORCODE_CMD_NOT_IN_PERIOD = 2;          // control cmd not in period
+        ERRORCODE_MANUAL_INTERVENTION = 3;        // human manual intervention
+        ERRORCODE_CHASSIS_CAN_NOT_IN_PERIOD = 4;  // receive car chassis can frame not in period
+        ERRORCODE_CHASSIS_CAN_LOST = 5;
+        ERRORCODE_CHASSIS_UDP_NOT_IN_PERIOD = 6;
+        ERRORCODE_CHASSIS_UDP_LOST = 7;
+        ERRORCODE_CHASSIS_ERROR_ON_STEER = 10;
+        ERRORCODE_CHASSIS_ERROR_ON_BRAKE = 11;
+        ERRORCODE_CHASSIS_ERROR_ON_THROTTLE = 12;
+        ERRORCODE_CHASSIS_ERROR_ON_GEAR = 13;
+    }
+
+    enum DrivingMode {
+        DRIVINGMODE_UNKOWN = 0;
+        DRIVINGMODE_COMPLETE_MANUAL = 1;  // human drive
+        DRIVINGMODE_COMPLETE_AUTO_DRIVE = 2;
+        DRIVINGMODE_AUTO_STEER_ONLY = 3;      // only steer
+        DRIVINGMODE_AUTO_SPEED_ONLY = 4;      // include throttle and brake
+        DRIVINGMODE_MANUAL_INTERVENTION = 5;  // human manual intervention
+        DRIVINGMODE_EMERGENCY_MODE = 6;       // any emergency
+    }
+
+    enum Gear {
+        GEAR_UNKNOWN = 0;
+        GEAR_NEUTRAL = 1;
+        GEAR_DRIVE = 2;
+        GEAR_REVERSE = 3;
+        GEAR_PARKING = 4;
+        GEAR_LOW = 5;
+        GEAR_INVALID = 6;
+    }
+
+    bool engine_started = 3;
+
+    // Engine speed in RPM.
+    double engine_rpm = 4;
+
+    // Vehicle Speed in meters per second.
+    double speed_mps = 5;
+
+    // Vehicle odometer in meters.
+    double odometer_m = 6;
+
+    // Fuel range in meters.
+    int32 fuel_range_m = 7;
+
+    // Real throttle location in , ranging from 0 to 100.
+    double throttle_percentage = 8;
+
+    // Real brake location in , ranging from 0 to 100.
+    double brake_percentage = 9;
+    double brake_pot = 10;
+    // Real steering location in , ranging from -100 to 100.
+    // steering_angle / max_steering_angle
+    // Clockwise: negative
+    // CountClockwise: positive
+    double steering_percentage = 11;
+    double steering_percentage_hs = 12;
+    double steering_percentage_hs_raw = 13;
+    double steering_max_rad = 14;
+
+    float steer_feedback = 15;
+    float steer_setpoint = 16;
+    float steer_control = 17;
+    float steer_pterm = 18;
+    float steer_iterm = 19;
+    float steer_dterm = 20;
+    float steer_error = 21;
+
+    DrivingMode driving_mode = 30;
+    ErrorCode error_code = 31;
+    Gear gear_position = 32;
+    WheelSpeed wheel_speed = 33;
+
+
+    // TODO: Remove below variables
+    bool gear_cmd1 = 40;
+    bool gear_cmd2 = 41;
+    bool gear_cmd3 = 42;
+    bool gear_cmd4 = 43;
+}
+
+message WheelSpeed {
+    bool is_vel_rr_valid = 1;
+    double vel_rr_mps = 3;
+    double vel_rr_mps_hs = 4;
+    double vel_rr_mps_hs_raw = 5;
+
+    bool is_vel_rl_valid = 6;
+    double vel_rl_mps = 7;
+    double vel_rl_mps_hs = 8;
+    double vel_rl_mps_hs_raw = 9;
+
+    bool is_vel_fr_valid = 10;
+    double vel_fr_mps = 11;
+    double vel_fr_mps_hs = 12;
+    double vel_fr_mps_hs_raw = 13;
+
+    bool is_vel_fl_valid = 14;
+    double vel_fl_mps = 15;
+    double vel_fl_mps_hs = 16;
+    double vel_fl_mps_hs_raw = 17;
+    uint64 byte0 = 18;
+    uint64 byte1 = 19;
+    uint64 byte2 = 20;
+    uint64 byte3 = 21;
+    uint64 byte4 = 22;
+    uint64 byte5 = 23;
+    uint64 byte6 = 24;
+    uint64 byte7 = 25;
+}

@@ -1,0 +1,5 @@
+# Add one eCAL recording path per line.
+# Blank lines and comments are ignored.
+#
+# /home/user/data/session1.ecal
+# /home/user/data/session2.ecal

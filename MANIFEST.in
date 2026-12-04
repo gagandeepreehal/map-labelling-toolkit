@@ -1,0 +1,4 @@
+include CHANGELOG.md CONTRIBUTING.md batch_run.py config.py ecal_files.example.txt
+include requirements.txt sd_map_gen.py setup.sh subscriber.py viz.py
+recursive-include docs *.md
+recursive-include examples *.ndjson

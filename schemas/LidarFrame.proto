@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "schemas/Benchmarking.proto";
+
+package autonome;
+
+message LidarFrame {
+  // Identity and timing
+  int64 frame_id = 1;
+  google.protobuf.Timestamp timestamp = 2;
+  repeated uint64 column_timestamps = 3;  // ns, size = columns_per_frame
+
+  // Geometry / format
+  uint32 columns_per_frame = 10;  // W
+  uint32 pixels_per_column = 11;  // H
+  uint32 rings            = 12;   // usually == H
+  string lidar_mode       = 13;   // e.g. "1024x10"
+  string udp_profile_lidar = 14;  // e.g. "RNG19_RFL8_SIG16_NIR16"
+
+  // Packed point payload: N points, each 5×float32 [x y z intensity ring], little-endian
+  enum Compression { NONE = 0; ZSTD = 1; }
+  Compression compression = 20;
+  bytes points_bin = 21;
+
+  // Intrinsics/extrinsics you actually use
+  message BeamIntrinsics {
+    repeated float beam_altitude_angles = 1;    // size H
+    repeated float beam_azimuth_angles  = 2;    // size H
+    repeated float beam_to_lidar_transform = 3; // 4x4 row-major -> size 16
+    float lidar_origin_to_beam_origin_mm = 4;
+  }
+  BeamIntrinsics beam_intrinsics = 30;
+
+  message LidarIntrinsics {
+    repeated float lidar_to_sensor_transform = 1; // 4x4 row-major -> size 16
+  }
+  LidarIntrinsics lidar_intrinsics = 31;
+
+  // Full-fidelity blobs for audit/forward-compat
+  string metadata_json = 40;
+  string config_json   = 41;
+
+  // Minimal config you often read
+  message MinimalConfig {
+    string timestamp_mode = 1;
+    uint32 udp_port_lidar = 2;
+    uint32 udp_port_imu   = 3;
+    string udp_dest       = 4;
+    repeated int32 azimuth_window = 5; // size 2, 0.01 deg
+  }
+  MinimalConfig minimal_config = 50;
+
+  repeated Benchmarking benchmarking = 60;
+}

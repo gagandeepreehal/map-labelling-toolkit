@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package autonome;
+
+import "google/protobuf/timestamp.proto";
+
+message VehicleCommand {
+
+    google.protobuf.Timestamp timestamp = 1;
+
+    uint64 frame_id = 2;
+
+    message Brake {
+        enum BrakeEnable {
+            BRAKE_UNKNOWN = 0;
+            BRAKE_ENABLE = 1;
+            BRAKE_DISABLE = 2;
+        }
+
+        enum BrakePIDEnable {
+            BRAKE_PID_UNKNOWN = 0;
+            BRAKE_PID_ENABLE = 1;
+            BRAKE_PID_DISABLE = 2;
+        }
+
+        BrakeEnable brake_enable = 1;
+        BrakePIDEnable brake_pid_enable = 2;
+        uint64 brake_percentage = 3;
+    }
+
+    message Steer {
+        enum SteerEnable {
+            STEER_UNKNOWN = 0;
+            STEER_ENABLE = 1;
+            STEER_DISABLE = 2;
+        }
+
+        enum LateralControlEnable {
+            LAT_UNKNOWN = 0;
+            LAT_ENABLE = 1;
+            LAT_DISABLE = 2;
+        }
+
+        SteerEnable steer_enable = 1;
+        LateralControlEnable lateral_control_enable = 2;
+        uint64 steer_radians = 3;
+    }
+
+    message Throttle {
+        enum ThrottleEnable {
+            THROTTLE_UNKNOWN = 0;
+            THROTTLE_ENABLE = 1;
+            THROTTLE_DISABLE = 2;
+        }
+
+        enum ThrottlePIDEnable {
+            THROTTLE_PID_UNKNOWN = 0;
+            THROTTLE_PID_ENABLE = 1;
+            THROTTLE_PID_DISABLE = 2;
+        }
+
+        ThrottleEnable throttle_enable = 1;
+        ThrottlePIDEnable throttle_pid_enable = 2;
+        uint64 throttle_percentage = 3;
+    }
+
+    message Gear {
+        enum Gear {
+            GEAR_UNKNOWN = 0;
+            GEAR_NEUTRAL = 1;
+            GEAR_DRIVE = 2;
+            GEAR_REVERSE = 3;
+        }
+
+        Gear gear = 1;
+    }
+
+    Brake brake = 3;
+    Steer steer = 4;
+    Throttle throttle = 5;
+    Gear gear = 6;
+
+}

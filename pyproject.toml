@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "map-labelling-toolkit"
+version = "0.1.0"
+description = "Generate navigation labels and BEV road tiles from GNSS/eCAL traces."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "schemas/LICENSE"]
+authors = [
+  { name = "Minus Zero" }
+]
+keywords = ["gnss", "navigation", "osrm", "ecal", "openstreetmap"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+  "folium>=0.15",
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "pillow>=10",
+  "protobuf>=5.29,<6",
+  "requests>=2.31",
+  "scipy>=1.10",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+]
+
+[project.urls]
+Repository = "https://github.com/gagandeepreehal/map-labelling-toolkit"
+Issues = "https://github.com/gagandeepreehal/map-labelling-toolkit/issues"
+
+[project.scripts]
+map-labelling-toolkit = "map_labelling_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["map_labelling_toolkit*", "schemas*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+schemas = ["*.proto", "LICENSE", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

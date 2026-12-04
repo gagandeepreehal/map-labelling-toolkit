@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package autonome;
+
+// Enum to represent different NumPy data types.
+enum DataType {
+    UNKNOWN = 0;
+    INT8 = 1;
+    INT16 = 2;
+    INT32 = 3;
+    INT64 = 4;
+    UINT8 = 5;
+    UINT16 = 6;
+    UINT32 = 7;
+    UINT64 = 8;
+    FLOAT16 = 9;
+    FLOAT32 = 10;
+    FLOAT64 = 11;
+    FLOAT128 = 12;
+    // Add other data types as needed.
+}
+
+
+message Stats {
+    float fps = 1;
+    string model_state = 2;
+}
+
+message NumpyArray {
+    bytes data = 1;            // Array data stored in flat format (e.g., flattened 1D array).
+    repeated int32 shape = 2;  // Shape of the array (e.g., [2, 3] for a 2x3 matrix).
+    DataType dtype = 3;        // Data type of the array.
+}
+
+
+message InferenceOutputs {
+    NumpyArray depth = 1;
+
+    NumpyArray semantics = 2;
+
+    NumpyArray trajectory = 3;
+
+    NumpyArray CameraImage = 4;
+
+    Stats stats = 5;
+
+    NumpyArray cam_image = 6;
+}

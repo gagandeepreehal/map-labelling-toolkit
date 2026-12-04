@@ -1,0 +1,40 @@
+// schemas/proto/autonome/Trajectory.proto
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "schemas/CompressedImages.proto";
+import "schemas/Benchmarking.proto";
+package autonome;
+
+// A 2D array representing a trajectory using 6 coordinates relative to the current position
+message Trajectory {
+    // Timestamp when the trajectory data was recorded
+    google.protobuf.Timestamp timestamp = 1;
+    // Unique frame ID associated with this trajectory (for synchronization or sequencing)
+    int64 frame_id = 2;
+    // Flag indicating if the trajectory is valid (useful for error handling)
+    bool is_valid = 3;
+    // Timestamp when the image was captured, which corresponds to the trajectory
+    google.protobuf.Timestamp image_timestamp = 4;
+    // Information associated with the captured image (helps synchronize with visual data)
+    CompressedImages image_data = 5;
+
+    message Point {
+        double x_m = 1;        // x-coordinates of the trajectory (relative to the current position)
+        double y_m = 2;        // y-coordinates of the trajectory (relative to the current position)
+        double speed_mps = 3;  // speed values at each point along the trajectory (in meters per second)
+    }
+    repeated Point points = 6;
+
+    enum Command {
+        STOP = 0;
+        FORWARD = 1;
+        BACKWARD = 2;
+        LEFT = 3;
+        RIGHT = 4;
+    }
+    Command command = 7;
+
+    repeated Benchmarking benchmarking = 8;
+}

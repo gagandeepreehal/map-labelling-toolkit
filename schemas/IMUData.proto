@@ -1,0 +1,201 @@
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+message IMUData {
+    // The frame ID.
+    int64 frame_id = 1;
+
+    // The system timestamp of the message.
+    google.protobuf.Timestamp timestamp = 2;
+    google.protobuf.Timestamp rec_timestamp = 3;
+
+    // Shared Data
+    // The GPS timestamp.
+    google.protobuf.Timestamp gps_timestamp = 4;
+
+    // Internal Reference Timestamp, representing the time at which corresponding data was sampled, according to the IMU's internal clock.
+    uint64 internal_timestamp_nanos = 5;
+
+    /// Sensor Data
+    // Raw accelerometer data in sensor body frame.
+    message RawAccel {
+        bool published = 1;
+        int32 accel_x_mps2 = 2;
+        int32 accel_y_mps2 = 3;
+        int32 accel_z_mps2 = 4;
+    }
+    RawAccel raw_accel = 6;
+
+    // Raw gyroscope data in sensor body frame.
+    message RawGyro {
+        bool published = 1;
+        int32 gyro_x_radps = 2;
+        int32 gyro_y_radps = 3;
+        int32 gyro_z_radps = 4;
+    }
+    RawGyro raw_gyro = 7;
+
+    // The sensed acceleration in vehicle frame.
+    message ScaledAccel {
+        bool published = 1;
+        float accel_x_mps2 = 2;
+        float accel_y_mps2 = 3;
+        float accel_z_mps2 = 4;
+    }
+    ScaledAccel scaled_accel = 8;
+
+    // The sensed angular rate.
+    message ScaledGyro {
+        bool published = 1;
+        float gyro_x_radps = 2;
+        float gyro_y_radps = 3;
+        float gyro_z_radps = 4;
+    }
+    ScaledGyro scaled_gyro = 9;
+
+    // The time integral of angular rate.
+    message DeltaTheta {
+        bool published = 1;
+        float delta_theta_x_rad = 2;
+        float delta_theta_y_rad = 3;
+        float delta_theta_z_rad = 4;
+    }
+    DeltaTheta delta_theta = 10;
+
+    // The time integral of acceleration.
+    message DeltaVel {
+        bool published = 1;
+        float delta_vel_x_mps = 2;
+        float delta_vel_y_mps = 3;
+        float delta_vel_z_mps = 4;
+    }
+    DeltaVel delta_vel = 11;
+
+    // Filter Orientation Matrix in row-major order (3x3).
+    message OrientationMatrix {
+        bool published = 1;
+        repeated float matrix = 2;
+    }
+    OrientationMatrix orientation_matrix = 12;
+
+    // Overrange flags.
+    message OverrangeFlags {
+        bool published = 1;
+        bool accel_x = 2;
+        bool accel_y = 3;
+        bool accel_z = 4;
+        bool gyro_x = 5;
+        bool gyro_y = 6;
+        bool gyro_z = 7;
+    }
+    OverrangeFlags overrange_flags = 13;
+
+    // Odometer Data
+    message OdometerData {
+        bool published = 1;
+        float speed_mps = 2;  // Average speed over the time interval [m/s]
+        float uncertainty_mps = 3;
+        uint32 odometer_valid = 4;  // If odometer is configured, bit 0 will be set to 1
+    }
+    OdometerData odometer_data = 14;
+
+    /// Filter Data
+    // Filter Orientation Quaternion describing the orientation of the device with respect to the NED local-level frame.
+    message FilterQuat {
+        bool published = 1;
+        float q_w = 2;
+        float q_x = 3;
+        float q_y = 4;
+        float q_z = 5;
+        uint32 quat_valid = 6;  // 0 - invalid, 1 - valid
+    }
+    FilterQuat filter_quat = 15;
+
+    // Complementary filter Euler Angles
+    message FilterEuler {
+        bool published = 1;
+        float roll_rad = 2;
+        float pitch_rad = 3;
+        float yaw_rad = 4;
+        uint32 euler_valid = 5;  // 0 - invalid, 1 - valid
+        float roll_uncertainty_rad = 6;
+        float pitch_uncertainty_rad = 7;
+        float yaw_uncertainty_rad = 8;
+        uint32 euler_uncertainty_valid = 9;  // 0 - invalid, 1 - valid
+    }
+    FilterEuler filter_euler = 16;
+
+    // Filter reported accelerometer bias expressed in the sensor frame.
+    message AccelBias {
+        bool published = 1;
+        float accel_bias_x_mps2 = 2;
+        float accel_bias_y_mps2 = 3;
+        float accel_bias_z_mps2 = 4;
+        uint32 accel_bias_valid = 5;
+        float accel_bias_x_uncertainty_mps2 = 6;
+        float accel_bias_y_uncertainty_mps2 = 7;
+        float accel_bias_z_uncertainty_mps2 = 8;
+        uint32 accel_bias_uncertainty_valid = 9;  // 0 - invalid, 1 - valid
+    }
+    AccelBias accel_bias = 17;
+
+    // Filter reported gyro bias expressed in the sensor frame.
+    message GyroBias {
+        bool published = 1;
+        float gyro_bias_x_radps = 2;
+        float gyro_bias_y_radps = 3;
+        float gyro_bias_z_radps = 4;
+        uint32 gyro_bias_valid = 5;
+        float gyro_bias_x_uncertainty_radps = 6;
+        float gyro_bias_y_uncertainty_radps = 7;
+        float gyro_bias_z_uncertainty_radps = 8;
+        uint32 gyro_bias_uncertainty_valid = 9;  // 0 - invalid, 1 - valid
+    }
+    GyroBias gyro_bias = 18;
+
+    // Filter-compensated linear acceleration in vehicle frame. Does not include estimated gravity.
+    message LinAccel {
+        bool published = 1;
+        float accel_x_mps2 = 2;
+        float accel_y_mps2 = 3;
+        float accel_z_mps2 = 4;
+    }
+    LinAccel lin_accel = 19;
+
+    // Filter-compensated angular rate expressed in the vehicle frame.
+    message FilterAngularRate {
+        bool published = 1;
+        float angular_rate_x_radps = 2;
+        float angular_rate_y_radps = 3;
+        float angular_rate_z_radps = 4;
+    }
+    FilterAngularRate angular_rate = 20;
+
+    /// System Data
+    // Time Sync Status
+    message TimeSyncStatus {
+        bool published = 1;
+        bool time_synced =
+            2;  // True if sync with the PPS signal is currently valid. False if PPS feature is disabled or a PPS signal is not detected.
+        int32 last_pps_rcvd_s = 3;  // Elapsed time in seconds since last PPS was received, with a maximum value of 255.
+    }
+    TimeSyncStatus time_sync_status = 21;
+
+    // Module Status
+    enum IMUModuleState {
+        IMU_DISCONNECTED = 0;
+        IMU_CONNECTED = 1;
+        IMU_INITIALIZED = 2;
+        IMU_RUNNING = 3;
+        IMU_REINITIALIZING = 4;
+        IMU_ERROR = 5;
+    }
+    message ModuleStatus {
+        bool published = 1;
+        IMUModuleState state = 2;
+    }
+    ModuleStatus module_status = 22;
+}

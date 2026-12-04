@@ -1,0 +1,21 @@
+// schemas/proto/autonome/Example.proto
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+package autonome;
+
+message Example {
+    int32 example_id = 1;
+    string example_name = 2;
+
+    // Timestamp of example
+    google.protobuf.Timestamp timestamp = 3;
+
+    // Example of nested message
+    message NestedExample {
+        int32 nested_example_id = 1;
+        string nested_example_name = 2;
+    }
+    NestedExample nested_example = 4;
+}

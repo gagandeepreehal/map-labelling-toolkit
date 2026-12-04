@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package autonome;
+
+import "google/protobuf/timestamp.proto";
+
+message ControlSerial {
+    message PID_Steer {
+        float dt = 1;
+        float kp = 2;
+        float ki = 3;
+        float alpha = 4;
+        float ri = 5;
+        bool is_control_saturated = 6;
+        float control_saturation = 7;
+        bool is_control_clipped = 8;
+        float max_control = 9;
+        float min_control = 10;
+        bool is_integral_control_clipped = 11;
+        float max_integral_control = 12;
+        float min_integral_control = 13;
+    }
+
+    google.protobuf.Timestamp timestamp = 1;
+    uint64 frame_id = 2;
+
+    bool steer_enable = 3;
+    float steer_angle_degrees = 4;
+
+    PID_Steer pid_steer = 5;
+}

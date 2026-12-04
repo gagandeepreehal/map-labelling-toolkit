@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package autonome;
+
+import "schemas/State.proto";
+
+message StateEstimationLog {
+    State state = 1;
+    State.Position imu_accel = 2;
+}
